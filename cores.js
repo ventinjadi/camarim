@@ -68,6 +68,8 @@ async function ler(src,{pecas=[],aviso}={}){let r=await separar(src,aviso),area=
   let look=unir(agrupar(px)).filter((c,i)=>!i||c.pct>=.05);look=normalizar(unir(encaixar(look,pecas)).sort((a,b)=>(b.peca?1:0)-(a.peca?1:0)||b.pct-a.pct).slice(0,5));
   let amb=normalizar(unir(agrupar(pixels(r,v=>v===0),5)).filter(c=>c.pct>=.08).slice(0,4));
   return {cores:look,ambiente:amb,pessoa,mapa:r}}
+// Cores de um recorte já pronto (4 = peça), sem precisar do modelo.
+function daMascara(r){let q=v=>v===4,px=pixels(r,q);if(px.length<150)px=pixels(r,q,0);return px.length?normalizar(unir(agrupar(px)).filter((c,i)=>!i||c.pct>=.06).slice(0,5)):[]}
 // Pinta a foto com o ambiente apagado, para conferir o que foi lido como look.
 function destacar(canvas,r){let x=canvas.getContext('2d');canvas.width=r.w;canvas.height=r.h;let o=new ImageData(new Uint8ClampedArray(r.dados),r.w,r.h),d=o.data;for(let i=0;i<r.m.length;i++)if(r.m[i]!==4&&r.m[i]!==5){let p=i*4,g=(d[p]*.3+d[p+1]*.59+d[p+2]*.11)*.35+160;d[p]=d[p+1]=d[p+2]=g}x.putImageData(o,0,0)}
 function amostra(r,x,y){let s=[[],[],[]];for(let a=-3;a<=3;a++)for(let b=-3;b<=3;b++){let X=Math.round(x)+a,Y=Math.round(y)+b;if(X<0||Y<0||X>=r.w||Y>=r.h)continue;let p=(Y*r.w+X)*4;for(let k=0;k<3;k++)s[k].push(r.dados[p+k])}return nomear(hex(s.map(v=>v.sort((a,b)=>a-b)[v.length>>1])))}
@@ -85,5 +87,5 @@ function roda(r){let S=340,c=S/2,R=160,Q=137,g=.022,n=r.cores.length,livre=2*Mat
   for(let {a,b,u,v} of fitas){let L=(s)=>s[1]-s[0]>Math.PI?1:0,k=Q-4;out+='<path class="fita" data-par="'+a+'|'+b+'" d="M'+P(u[0],k)+'A'+k+' '+k+' 0 '+L(u)+' 1 '+P(u[1],k)+'Q'+c+' '+c+' '+P(v[0],k)+'A'+k+' '+k+' 0 '+L(v)+' 1 '+P(v[1],k)+'Q'+c+' '+c+' '+P(u[0],k)+'Z" fill="'+familias[b]+'"/>'}
   for(let k of r.cores){let {a0,a1}=arc[k.nome];if(n===1){out+='<circle cx="'+c+'" cy="'+c+'" r="'+(R+Q)/2+'" fill="none" stroke="'+familias[k.nome]+'" stroke-width="'+(R-Q)+'"/>';break}let L=a1-a0>Math.PI?1:0;out+='<path class="arco" data-cor="'+k.nome+'" d="M'+P(a0,R)+'A'+R+' '+R+' 0 '+L+' 1 '+P(a1,R)+'L'+P(a1,Q)+'A'+Q+' '+Q+' 0 '+L+' 0 '+P(a0,Q)+'Z" fill="'+familias[k.nome]+'"/>'}
   return '<svg viewBox="0 0 '+S+' '+S+'" role="img" aria-label="'+r.cores.map(k=>k.nome+' '+Math.round(k.pct*100)+'%').join(', ')+'">'+out+'</svg>'}
-return {familias,nomes,nomear,parcela,ler,destacar,amostra,normalizar,resumo,roda,imagem,labHex,dist,pronto:()=>{try{return localStorage.getItem(PRONTO)==='1'}catch{return false}}}
+return {separar,agrupar,lab,daMascara,familias,nomes,nomear,parcela,ler,destacar,amostra,normalizar,resumo,roda,imagem,labHex,dist,pronto:()=>{try{return localStorage.getItem(PRONTO)==='1'}catch{return false}}}
 })();
