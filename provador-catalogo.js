@@ -68,11 +68,11 @@ const ProvadorCatalogo = (() => {
     ['jeans-escuro','Jeans azul escuro','Calça'],['saia-preta','Saia preta rodada','Saia'],
     ['short-jump','Short preto esportivo','Short'],['short-paete','Short preto de paetê','Short'],
     ['calca-fenda','Calça envelope transparente','Calça']
-  ])items.push({id,slot:'calca',name,label,thumb:raiz+id+'-thumb.webp',views:atlas(id,0,4)});
+  ])items.push({id,slot:'calca',name,label,thumb:raiz+id+'-thumb.webp'+(id==='calca-fenda'?'?v=17':''),views:atlas(id,0,4)});
   for(const [id,name,label] of [
     ['camisola','Camisola preta curta','Camisola'],['vestido-vermelho','Vestido vermelho ciganinha','Vestido'],
     ['jardineira','Jardineira jeans preta','Jardineira'],['vestido-tropical','Vestido longo tropical','Vestido']
-  ])items.push({id,slot:'vestido',name,label,thumb:raiz+id+'-thumb.webp',views:atlas(id,0,4)});
+  ])items.push({id,slot:'vestido',name,label,thumb:raiz+id+'-thumb.webp'+(id==='calca-fenda'?'?v=17':''),views:atlas(id,0,4)});
   for(const [id,name] of [['canga-sol','Canga sol dourado'],['canga-geometrica','Canga geométrica cinza']]){
     items.push({id,slot:'acessorio',name,label:'Canga',thumb:raiz+id+'-thumb.webp',views:atlas(id,0,16),
       modos:{
@@ -81,6 +81,14 @@ const ProvadorCatalogo = (() => {
       },defaultModo:'cintura'});
   }
   items.find(item=>item.id==='all-star-amarelo').views=atlas('all-star-amarelo',0,4);
+  for(const item of items.filter(item=>item.slot==='calca')){
+    item.cinturaNormal=[0,1,2,3].map(n=>({src:raiz+item.id+'-cintura.webp',frame:n,frames:8}));
+    item.cinturaAlta=item.cinturaNormal.map(v=>({...v,frame:v.frame+4}));
+  }
+  for(const item of items.filter(item=>item.slot==='acessorio')){
+    item.modos.braco.poseViews=[0,1,2,3].map(n=>({src:raiz+item.id+'-braco-pose.webp',frames:8,frame:n}));
+    item.modos.braco.sleevePoseViews=item.modos.braco.poseViews.map(v=>({...v,frame:v.frame+4}));
+  }
   const looks = [{ids:['camiseta-preta','jeans-azul','all-star-amarelo'],views:lookCasual}];
   return {base,slots,items,looks};
 })();

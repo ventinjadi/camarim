@@ -1,5 +1,5 @@
 // Fresh app shell on every online navigation; exact versioned assets prevent stale catalogs.
-const CACHE='camarim-shell-v16';
+const CACHE='camarim-shell-v17';
 const SHELL=[
   "./",
   "./index.html",
@@ -39,14 +39,14 @@ const SHELL=[
   "./assets/provador/kimono-dentro-1.webp",
   "./assets/provador/kimono-dentro-2.webp",
   "./assets/provador/kimono-dentro-3.webp",
-  "./cores.js?v=16",
-  "./looks.js?v=16",
-  "./recorte.js?v=16",
-  "./acervo.js?v=16",
-  "./numeros.js?v=16",
-  "./provador.css?v=16",
-  "./provador-catalogo.js?v=16",
-  "./provador.js?v=16",
+  "./cores.js?v=17",
+  "./looks.js?v=17",
+  "./recorte.js?v=17",
+  "./acervo.js?v=17",
+  "./numeros.js?v=17",
+  "./provador.css?v=17",
+  "./provador-catalogo.js?v=17",
+  "./provador.js?v=17",
   "./assets/provador/alcinha-offwhite-atlas.webp",
   "./assets/provador/alcinha-offwhite-thumb.webp",
   "./assets/provador/alcinha-preta-atlas.webp",
@@ -87,7 +87,18 @@ const SHELL=[
   "./assets/provador/vestido-tropical-atlas.webp",
   "./assets/provador/vestido-tropical-thumb.webp",
   "./assets/provador/vestido-vermelho-atlas.webp",
-  "./assets/provador/vestido-vermelho-thumb.webp"
+  "./assets/provador/vestido-vermelho-thumb.webp",
+  "./assets/provador/cabelo-costas.webp",
+  "./assets/provador/calca-fenda-cintura.webp",
+  "./assets/provador/canga-geometrica-braco-pose.webp",
+  "./assets/provador/canga-sol-braco-pose.webp",
+  "./assets/provador/jeans-azul-cintura.webp",
+  "./assets/provador/jeans-escuro-cintura.webp",
+  "./assets/provador/pantalona-1-cintura.webp",
+  "./assets/provador/pantalona-2-cintura.webp",
+  "./assets/provador/saia-preta-cintura.webp",
+  "./assets/provador/short-jump-cintura.webp",
+  "./assets/provador/short-paete-cintura.webp"
 ];
 const absolute=path=>new URL(path,self.registration.scope).href;
 self.addEventListener('install',event=>event.waitUntil(

@@ -14,7 +14,7 @@ const Provador = (() => {
     main.innerHTML='<div class="provador-titulo"><h2>Provador</h2></div>'+
       '<div class="provador-card"><div class="provador-stage" aria-label="Prévia da bonequinha">'+
       '<div class="provador-avatar" role="img" aria-label="Bonequinha de frente"><img data-pv-base alt="" draggable="false">'+
-      catalogo.slots.map(slot=>'<img data-pv-layer="'+escHtml(slot.id)+'" alt="" draggable="false" hidden>').join('')+'</div>'+
+      catalogo.slots.map(slot=>'<img data-pv-layer="'+escHtml(slot.id)+'" alt="" draggable="false" hidden>').join('')+'<img data-pv-cintura alt="" draggable="false" hidden><img data-pv-cabelo alt="" draggable="false" hidden></div>'+
       '<button class="provador-rotate provador-prev" data-pv-prev type="button" aria-label="Girar 90 graus para a esquerda">‹</button>'+
       '<button class="provador-rotate provador-next" data-pv-next type="button" aria-label="Girar 90 graus para a direita">›</button></div>'+
       '<div class="provador-view"><span data-pv-angle aria-live="polite">Frente · 0°</span><span class="provador-dots" aria-hidden="true">'+nomes.map(()=>'<i></i>').join('')+'</span></div>'+
@@ -42,6 +42,10 @@ const Provador = (() => {
       const roupa=Boolean(escolhidas.blusa||escolhidas.calca||escolhidas.vestido||escolhidas.sobreposicao);
       base.src=completo?completo.views[vista]:catalogo.base[vista];
       for(const item of ativos)if(item.modos?.[modoItem(item)]?.requerParteDeBaixo&&!temParteDeBaixo)modos[item.id]=item.defaultModo||Object.keys(item.modos)[0];
+      const blusa=itensPorId.get(escolhidas.blusa),sobreposicao=itensPorId.get(escolhidas.sobreposicao),parteBaixa=itensPorId.get(escolhidas.calca);
+      const topDentro=modoItem(blusa)==='dentro',outerDentro=modoItem(sobreposicao)==='dentro';
+      const carregando=modoItem(itensPorId.get(escolhidas.acessorio))==='braco';
+      const mangas=Boolean(sobreposicao||['camiseta-preta','camiseta-samurai','camiseta-running','blusa-tropical','body-listrado'].includes(escolhidas.blusa)|| (escolhidas.vestido&&escolhidas.vestido!=='jardineira'));
       for(const slot of catalogo.slots){
         const item=itensPorId.get(escolhidas[slot.id]),mode=item?.modos?.[modoItem(item)],layer=layers[slot.id];
         let views=mode?.views||item?.views,z={blusa:4,calca:2,tenis:6,sobreposicao:5,vestido:3,acessorio:7}[slot.id];
@@ -50,12 +54,14 @@ const Provador = (() => {
           if(item?.underBottom)z=1;
         }
         if(slot.id==='acessorio'){
-          if(roupa)views=mode?.comboViews||views;
+          if(roupa)views=carregando?(mangas?mode?.sleevePoseViews:mode?.poseViews)||mode?.comboViews||views:mode?.comboViews||views;
           else z=3; // exact approved pose; shoes remain visible above the canga pose
         }
         if(slot.id==='sobreposicao'&&mode?.requerParteDeBaixo)z=5;
         definirImg(layer,completo?.ids.includes(item?.id)?null:views?.[vista],z);
       }
+      definirImg(q('[data-pv-cintura]'),temParteDeBaixo&&(topDentro||outerDentro)?(outerDentro?parteBaixa?.cinturaAlta:parteBaixa?.cinturaNormal)?.[vista]:null,6);
+      definirImg(q('[data-pv-cabelo]'),vista===2&&roupa&&(carregando||outerDentro)?{src:'assets/provador/cabelo-costas.webp'}:null,8);
       modeList.innerHTML=ativos.filter(item=>item.modos).map(item=>'<div class="provador-mode-row"><div class="provador-mode-label">Como usar: '+escHtml(item.name)+'</div><div role="group" class="provador-modes">'+
         Object.entries(item.modos).map(([key,mode])=>'<button type="button" data-pv-id="'+escHtml(item.id)+'" data-pv-mode="'+escHtml(key)+'" aria-pressed="'+(modoItem(item)===key)+'"'+(mode.requerParteDeBaixo&&!temParteDeBaixo?' disabled':'')+'>'+escHtml(mode.label)+'</button>').join('')+
         '</div>'+(!temParteDeBaixo&&Object.values(item.modos).some(mode=>mode.requerParteDeBaixo)?'<small>Escolha uma calça ou saia para usar por dentro.</small>':'')+'</div>').join('');
