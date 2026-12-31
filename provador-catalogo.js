@@ -35,7 +35,9 @@ const ProvadorCatalogo = (() => {
     {id:'blusa',label:'Blusa'},
     {id:'calca',label:'Calça'},
     {id:'tenis',label:'Tênis'},
-    {id:'sobreposicao',label:'Sobreposição'}
+    {id:'sobreposicao',label:'Sobreposição'},
+    {id:'vestido',label:'Vestido'},
+    {id:'acessorio',label:'Canga'}
   ];
   const items = [
     {id:'camiseta-preta',slot:'blusa',name:'Camiseta preta',thumb:raiz+'shirt.webp',views:recortes('blusa')},
@@ -44,6 +46,41 @@ const ProvadorCatalogo = (() => {
     {id:'bolero-geometrico',slot:'sobreposicao',label:'Bolero',name:'Bolero geométrico curto',thumb:raiz+'bolero-thumb.webp',views:[0,1,2,3].map(n=>({src:raiz+'bolero-'+n+'.webp'}))},
     {id:'kimono-preto',slot:'sobreposicao',label:'Kimono',name:'Kimono preto longo',thumb:raiz+'kimono-thumb.webp',views:[0,1,2,3].map(n=>({src:raiz+'kimono-solto-'+n+'.webp'})),modos:{solto:{label:'Solto',views:[0,1,2,3].map(n=>({src:raiz+'kimono-solto-'+n+'.webp'}))},dentro:{label:'Por dentro',views:[0,1,2,3].map(n=>({src:raiz+'kimono-dentro-'+n+'.webp'})),requerParteDeBaixo:true}}}
   ];
+  const atlas = (id, offset, frames) => [0,1,2,3].map(n => ({src:raiz+id+'-atlas.webp',frame:n+offset,frames}));
+  const tops = [
+    ['regata-preta','Regata preta','Regata',true],
+    ['blusa-tropical','Blusa transpassada tropical','Blusa',false],
+    ['alcinha-offwhite','Regata de alcinha off-white','Blusa',true],
+    ['alcinha-preta','Regata de alcinha preta','Blusa',true],
+    ['body-listrado','Body listrado ciganinha','Body',false],
+    ['camiseta-samurai','Camisetão samurai','Camiseta',true],
+    ['camiseta-running','Camisetão Running Club','Camiseta',true]
+  ];
+  for (const [id,name,label,tuck] of tops) {
+    const frames=tuck?12:8, views=atlas(id,0,frames), comboViews=atlas(id,4,frames);
+    const item={id,slot:'blusa',name,label,thumb:raiz+id+'-thumb.webp',views,comboViews};
+    if(tuck)item.modos={solto:{label:'Solta',views,comboViews},dentro:{label:'Por dentro',views:atlas(id,8,frames),requerParteDeBaixo:true}};
+    if(id==='body-listrado')item.underBottom=true;
+    items.push(item);
+  }
+  for(const [id,name,label] of [
+    ['pantalona-1','Pantalona azul (mais antiga)','Calça'],['pantalona-2','Pantalona azul (mais nova)','Calça'],
+    ['jeans-escuro','Jeans azul escuro','Calça'],['saia-preta','Saia preta rodada','Saia'],
+    ['short-jump','Short preto esportivo','Short'],['short-paete','Short preto de paetê','Short'],
+    ['calca-fenda','Calça envelope transparente','Calça']
+  ])items.push({id,slot:'calca',name,label,thumb:raiz+id+'-thumb.webp',views:atlas(id,0,4)});
+  for(const [id,name,label] of [
+    ['camisola','Camisola preta curta','Camisola'],['vestido-vermelho','Vestido vermelho ciganinha','Vestido'],
+    ['jardineira','Jardineira jeans preta','Jardineira'],['vestido-tropical','Vestido longo tropical','Vestido']
+  ])items.push({id,slot:'vestido',name,label,thumb:raiz+id+'-thumb.webp',views:atlas(id,0,4)});
+  for(const [id,name] of [['canga-sol','Canga sol dourado'],['canga-geometrica','Canga geométrica cinza']]){
+    items.push({id,slot:'acessorio',name,label:'Canga',thumb:raiz+id+'-thumb.webp',views:atlas(id,0,16),
+      modos:{
+        cintura:{label:'Na cintura',views:atlas(id,0,16),comboViews:atlas(id,8,16)},
+        braco:{label:'No braço',views:atlas(id,4,16),comboViews:atlas(id,12,16)}
+      },defaultModo:'cintura'});
+  }
+  items.find(item=>item.id==='all-star-amarelo').views=atlas('all-star-amarelo',0,4);
   const looks = [{ids:['camiseta-preta','jeans-azul','all-star-amarelo'],views:lookCasual}];
   return {base,slots,items,looks};
 })();
