@@ -34,13 +34,15 @@ const ProvadorCatalogo = (() => {
   const slots = [
     {id:'blusa',label:'Blusa'},
     {id:'calca',label:'Calça'},
-    {id:'tenis',label:'Tênis'}
+    {id:'tenis',label:'Tênis'},
+    {id:'sobreposicao',label:'Bolero'}
   ];
   const items = [
     {id:'camiseta-preta',slot:'blusa',name:'Camiseta preta',thumb:raiz+'shirt.webp',views:recortes('blusa')},
     {id:'jeans-azul',slot:'calca',name:'Jeans azul',thumb:raiz+'jeans.webp',views:recortes('calca')},
-    {id:'all-star-amarelo',slot:'tenis',name:'All Star amarelo',thumb:raiz+'shoes.webp',views:recortes('tenis')}
+    {id:'all-star-amarelo',slot:'tenis',name:'All Star amarelo',thumb:raiz+'shoes.webp',views:recortes('tenis')},
+    {id:'bolero-geometrico',slot:'sobreposicao',name:'Bolero geométrico curto',thumb:raiz+'bolero-thumb.webp',views:[0,1,2,3].map(n=>({src:raiz+'bolero-'+n+'.webp'}))}
   ];
-  const looks = [{ids:items.map(item=>item.id),views:lookCasual}];
+  const looks = [{ids:['camiseta-preta','jeans-azul','all-star-amarelo'],views:lookCasual}];
   return {base,slots,items,looks};
 })();

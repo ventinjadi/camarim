@@ -35,11 +35,11 @@ const Provador = (() => {
     const dots = [...main.querySelectorAll('.provador-dots i')], tiles = [...main.querySelectorAll('[data-pv-piece]')];
     const layers = Object.fromEntries(catalogo.slots.map(slot=>[slot.id,q('[data-pv-layer="'+slot.id+'"]')]));
     function desenhar() {
-      const ativos=selecionadas(), completo=catalogo.looks.find(look=>look.ids.length===ativos.length&&look.ids.every(id=>ativos.some(item=>item.id===id)));
+      const ativos=selecionadas(), completo=catalogo.looks.find(look=>look.ids.every(id=>ativos.some(item=>item.id===id)));
       base.src = completo ? completo.views[vista] : catalogo.base[vista];
       for(const slot of catalogo.slots) {
         const layer=layers[slot.id], item=itensPorId.get(escolhidas[slot.id]), view=item?.views[vista];
-        layer.hidden=Boolean(completo)||!view;
+        layer.hidden=!view||Boolean(completo?.ids.includes(item?.id));
         if(view){layer.src=view.src;layer.style.clipPath=view.clip||'none';}
         else {layer.removeAttribute('src');layer.style.clipPath='none';}
       }
@@ -53,7 +53,7 @@ const Provador = (() => {
     q('[data-pv-prev]').onclick=()=>girar(-1);
     q('[data-pv-next]').onclick=()=>girar(1);
     tiles.forEach(tile=>tile.onclick=()=>{const item=itensPorId.get(tile.dataset.pvPiece);if(!item)return;if(escolhidas[item.slot]===item.id)delete escolhidas[item.slot];else escolhidas[item.slot]=item.id;desenhar()});
-    all.onclick=()=>{if(vestePrimeiroLook())escolhidas={};else {escolhidas={};for(const id of catalogo.looks[0]?.ids||[]){const item=itensPorId.get(id);if(item)escolhidas[item.slot]=item.id;}}desenhar()};
+    all.onclick=()=>{if(vestePrimeiroLook())escolhidas={};else {for(const id of catalogo.looks[0]?.ids||[]){const item=itensPorId.get(id);if(item)escolhidas[item.slot]=item.id;}}desenhar()};
     let inicio=null;
     stage.addEventListener('pointerdown',e=>{if(!e.target.closest('button'))inicio={x:e.clientX,y:e.clientY,id:e.pointerId}});
     stage.addEventListener('pointerup',e=>{if(!inicio||e.pointerId!==inicio.id)return;const dx=e.clientX-inicio.x,dy=e.clientY-inicio.y;inicio=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.2)girar(dx<0?1:-1)});
