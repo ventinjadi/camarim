@@ -35,13 +35,14 @@ const ProvadorCatalogo = (() => {
     {id:'blusa',label:'Blusa'},
     {id:'calca',label:'Calça'},
     {id:'tenis',label:'Tênis'},
-    {id:'sobreposicao',label:'Bolero'}
+    {id:'sobreposicao',label:'Sobreposição'}
   ];
   const items = [
     {id:'camiseta-preta',slot:'blusa',name:'Camiseta preta',thumb:raiz+'shirt.webp',views:recortes('blusa')},
     {id:'jeans-azul',slot:'calca',name:'Jeans azul',thumb:raiz+'jeans.webp',views:recortes('calca')},
     {id:'all-star-amarelo',slot:'tenis',name:'All Star amarelo',thumb:raiz+'shoes.webp',views:recortes('tenis')},
-    {id:'bolero-geometrico',slot:'sobreposicao',name:'Bolero geométrico curto',thumb:raiz+'bolero-thumb.webp',views:[0,1,2,3].map(n=>({src:raiz+'bolero-'+n+'.webp'}))}
+    {id:'bolero-geometrico',slot:'sobreposicao',label:'Bolero',name:'Bolero geométrico curto',thumb:raiz+'bolero-thumb.webp',views:[0,1,2,3].map(n=>({src:raiz+'bolero-'+n+'.webp'}))},
+    {id:'kimono-preto',slot:'sobreposicao',label:'Kimono',name:'Kimono preto longo',thumb:raiz+'kimono-thumb.webp',views:[0,1,2,3].map(n=>({src:raiz+'kimono-solto-'+n+'.webp'})),modos:{solto:{label:'Solto',views:[0,1,2,3].map(n=>({src:raiz+'kimono-solto-'+n+'.webp'}))},dentro:{label:'Por dentro',views:[0,1,2,3].map(n=>({src:raiz+'kimono-dentro-'+n+'.webp'})),requerParteDeBaixo:true}}}
   ];
   const looks = [{ids:['camiseta-preta','jeans-azul','all-star-amarelo'],views:lookCasual}];
   return {base,slots,items,looks};

@@ -24,3 +24,5 @@
 .provador-item[aria-pressed="true"] .provador-check{background:var(--wine);border-color:var(--wine);color:white}
 .provador-card button:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
 @media(max-width:360px){.provador-stage{max-height:104vw}.provador-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}nav button{font-size:10px;min-width:0}}
+
+.provador-mode-row{display:grid;gap:7px;padding:10px;background:#f7f2f6;border:1px solid var(--line);border-radius:12px}.provador-mode-row[hidden],.provador-mode-row [hidden]{display:none}.provador-mode-label{font-size:12px;font-weight:650;color:var(--wine)}.provador-modes{display:flex;gap:5px}.provador-modes button{flex:1;border:1px solid var(--line);background:white;border-radius:9px;color:var(--wine);font-size:13px;padding:8px}.provador-modes button[aria-pressed="true"]{background:var(--wine);color:white;border-color:var(--wine)}.provador-modes button:disabled{opacity:.45;cursor:not-allowed}.provador-mode-row small{font-size:11px;color:#7d6670}

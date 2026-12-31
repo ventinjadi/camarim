@@ -1,5 +1,5 @@
 // Fresh app shell on every online navigation; exact versioned assets prevent stale catalogs.
-const CACHE='camarim-shell-v14';
+const CACHE='camarim-shell-v15';
 const SHELL=[
   "./",
   "./index.html",
@@ -30,14 +30,23 @@ const SHELL=[
   "./assets/provador/bolero-1.webp",
   "./assets/provador/bolero-2.webp",
   "./assets/provador/bolero-3.webp",
-  "./cores.js?v=14",
-  "./looks.js?v=14",
-  "./recorte.js?v=14",
-  "./acervo.js?v=14",
-  "./numeros.js?v=14",
-  "./provador.css?v=14",
-  "./provador-catalogo.js?v=14",
-  "./provador.js?v=14"
+  "./assets/provador/kimono-thumb.webp",
+  "./assets/provador/kimono-solto-0.webp",
+  "./assets/provador/kimono-solto-1.webp",
+  "./assets/provador/kimono-solto-2.webp",
+  "./assets/provador/kimono-solto-3.webp",
+  "./assets/provador/kimono-dentro-0.webp",
+  "./assets/provador/kimono-dentro-1.webp",
+  "./assets/provador/kimono-dentro-2.webp",
+  "./assets/provador/kimono-dentro-3.webp",
+  "./cores.js?v=15",
+  "./looks.js?v=15",
+  "./recorte.js?v=15",
+  "./acervo.js?v=15",
+  "./numeros.js?v=15",
+  "./provador.css?v=15",
+  "./provador-catalogo.js?v=15",
+  "./provador.js?v=15"
 ];
 const absolute=path=>new URL(path,self.registration.scope).href;
 self.addEventListener('install',event=>event.waitUntil(
