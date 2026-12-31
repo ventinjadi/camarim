@@ -1,0 +1,26 @@
+/* Provador — usa os mesmos tons e tipografia da aplicação. */
+.provador-titulo,.provador-card{max-width:480px;margin-inline:auto}
+.provador-titulo h2{margin-bottom:14px}
+.provador-card{border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:hidden}
+.provador-stage{position:relative;margin:10px 12px 0;border-radius:14px;background:#fff;overflow:hidden;height:424px;max-height:112vw;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
+.provador-avatar{height:100%;aspect-ratio:418/820;position:relative;overflow:hidden}
+.provador-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.provador-avatar img[hidden]{display:none}
+.provador-rotate{position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;padding:0;border-radius:50%;display:grid;place-items:center;background:#f6f3f6;border:1px solid var(--line);box-shadow:0 2px 7px #38271a0d;color:var(--wine);font-size:26px;line-height:1}
+.provador-prev{left:8px}.provador-next{right:8px}
+.provador-view{display:flex;justify-content:center;align-items:center;gap:12px;padding:9px 8px 11px;font-size:12px;color:#7d6670}
+.provador-dots{display:flex;align-items:center;gap:6px}.provador-dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.provador-dots i.on{background:var(--wine);width:17px;border-radius:5px}
+.provador-picker{padding:12px 13px 15px;border-top:1px solid var(--line);display:grid;gap:10px}
+.provador-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.provador-toolbar h3{font-size:17px;margin:0}
+.provador-all{font-size:12px;font-weight:650;background:none;color:var(--wine);border:0;padding:8px 4px}
+.provador-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,100px),1fr));gap:8px}
+.provador-item{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;background:white;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:7px 4px 10px;min-width:0}
+.provador-item[aria-pressed="true"]{border:2px solid var(--wine);background:#f5ebf4;padding:6px 3px 9px}
+.provador-thumb{display:block;position:relative;width:100%;background:white;border-radius:8px;overflow:hidden}
+.provador-thumb img{width:100%;height:92px;object-fit:contain;display:block;background:white}
+.provador-item b{font-size:12px;font-weight:650}.provador-item small{font-size:11px;line-height:1.35}
+.provador-check{position:absolute;top:3px;right:3px;background:white;border:1px solid var(--line);color:transparent;border-radius:50%;width:19px;height:19px;display:grid;place-items:center;font-size:12px}
+.provador-item[aria-pressed="true"] .provador-check{background:var(--wine);border-color:var(--wine);color:white}
+.provador-card button:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+@media(max-width:360px){.provador-stage{max-height:104vw}.provador-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}nav button{font-size:10px;min-width:0}}
